@@ -1,5 +1,5 @@
 {
-  "version": "6.10",
-  "fichier": "MiseAJour-Oikora-6.10.bat",
-  "notes": "Meteo a cote de l'heure, notes rapides, encadre Ce PC sans box."
+  "version": "6.11",
+  "fichier": "MiseAJour-Oikora-6.11.bat",
+  "notes": "Mise a jour sans couper l'appel Discord : Discord est re-ancre tout seul apres le redemarrage."
 }
