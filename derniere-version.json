@@ -1,5 +1,5 @@
 {
-  "version": "6.11",
-  "fichier": "MiseAJour-Oikora-6.11.bat",
-  "notes": "Mise a jour sans couper l'appel Discord : Discord est re-ancre tout seul apres le redemarrage."
+  "version": "6.20",
+  "fichier": "MiseAJour-Oikora-6.20.bat",
+  "notes": "Nouvel onglet Theme (couleurs, fonds, photo, galerie et diaporama, Mes looks), boutique Points facon jeu, accueil reorganisable, espagnol et allemand, liens plus surs, code de liaison pour la voix entre PC."
 }
