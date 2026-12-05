@@ -13,6 +13,14 @@
   h1 { font-size: 34px; line-height: 1.2; margin: 26px 0 12px; }
   p { color: #c4b5d6; font-size: 17px; margin: 0 0 14px; }
   .tag { display: inline-block; margin-top: 6px; padding: 6px 14px; border-radius: 999px; background: rgba(168, 85, 247, .18); color: #d8b4fe; font-weight: 600; font-size: 14px; }
+  .suivi { margin: 26px auto 0; max-width: 420px; padding: 18px 20px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(168,85,247,.35); text-align: left; }
+  .suivi .l1 { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #f5b942; box-shadow: 0 0 0 0 rgba(245,185,66,.6); animation: pulse 1.8s infinite; }
+  .ok .dot { background: #34d399; animation: none; } .ko .dot { background: #ff5d5d; animation: none; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(245,185,66,0); } 100% { box-shadow: 0 0 0 0 rgba(245,185,66,0); } }
+  .jours { font-size: 40px; font-weight: 800; color: #fff; margin: 8px 0 0; line-height: 1.1; }
+  .jours small { font-size: 16px; font-weight: 600; color: #c4b5d6; }
+  .suivi p { font-size: 14px; margin: 6px 0 0; }
   a.btn { display: inline-block; margin-top: 26px; padding: 13px 22px; border-radius: 12px; background: #7c3aed; color: #fff; font-weight: 600; text-decoration: none; }
   a.btn:hover { filter: brightness(1.1); }
 </style>
@@ -22,9 +30,27 @@
     <img src="img/logo.png" alt="Logo d'Oikora">
     <h1>Oikora arrive bientôt<br>sur le Microsoft Store</h1>
     <p>L'application est en cours de vérification par Microsoft (certification). Dès qu'elle sera validée, vous pourrez l'installer depuis le Microsoft Store, en toute sécurité.</p>
-    <span class="tag">En certification chez Microsoft</span>
+    <div class="suivi" id="suivi">
+      <div class="l1"><span class="dot"></span><span id="statut">En cours de certification Microsoft</span></div>
+      <div class="jours"><span id="jours">–</span> <small id="joursTxt">jour de certification</small></div>
+      <p id="note"></p>
+      <p id="verif" style="color:#8f7fa6"></p>
+    </div>
     <p style="margin-top:22px">Revenez dans quelques jours ! Une question ? <a href="mailto:oikora.support@gmail.com" style="color:#d8b4fe">oikora.support@gmail.com</a></p>
     <a class="btn" href="./">← Retour à l'accueil</a>
   </div>
+<script>
+  // jours de certification comptés depuis l'envoi ; statut et dernière vérification lus dans certif.json (mis à jour 2 fois par jour)
+  const T = { 'en-cours': ['En cours de certification Microsoft', ''], 'validee': ['Certification validée par Microsoft !', 'ok'], 'refusee': ['Corrections demandées par Microsoft : un nouvel envoi arrive', 'ko'] };
+  function show(c) {
+    const d = new Date(c.depuis), n = Math.max(1, Math.floor((Date.now() - d) / 864e5) + 1);
+    document.getElementById('jours').textContent = c.statut === 'en-cours' ? 'Jour ' + n : n;
+    document.getElementById('joursTxt').textContent = c.statut === 'en-cours' ? 'de certification' : (n > 1 ? 'jours de certification' : 'jour de certification');
+    const t = T[c.statut] || T['en-cours']; document.getElementById('statut').textContent = t[0]; if (t[1]) document.getElementById('suivi').classList.add(t[1]);
+    document.getElementById('note').textContent = c.note || '';
+    if (c.derniereVerif) { const v = new Date(c.derniereVerif); document.getElementById('verif').textContent = 'Dernière vérification : le ' + v.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + ' à ' + v.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); }
+  }
+  fetch('certif.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(show).catch(() => show({ statut: 'en-cours', depuis: '2026-12-05T21:12:00+01:00' }));
+</script>
 </body>
 </html>
