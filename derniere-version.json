@@ -1,5 +1,5 @@
 {
-  "version": "6.37.1",
-  "fichier": "MiseAJour-Oikora-6.37.1.bat",
-  "notes": "Mails plus clairs (onglets Urgent, Important, À vérifier, Le reste, Tout ; étiquettes de couleur), la liste reste affichée pendant l'actualisation, la pastille Mise à jour lance directement l'installation."
+  "version": "6.38.1",
+  "fichier": "MiseAJour-Oikora-6.38.1.bat",
+  "notes": "Nouveau logo d'Oikora (barre de gauche, icône, Bureau, barre des tâches, installation)."
 }
