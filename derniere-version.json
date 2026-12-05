@@ -1,5 +1,5 @@
 {
-  "version": "6.35",
-  "fichier": "MiseAJour-Oikora-6.35.bat",
-  "notes": "Design plus clair : Alice et Thème rangés en onglets, interrupteurs clairs, pages en pleine largeur, couleurs du thème partout. Alice a 23 voix au choix sur tous les PC, répond en moins d'une seconde et a un nouveau cerveau (Ministral 3, Mistral AI)."
+  "version": "6.37.1",
+  "fichier": "MiseAJour-Oikora-6.37.1.bat",
+  "notes": "Mails plus clairs (onglets Urgent, Important, À vérifier, Le reste, Tout ; étiquettes de couleur), la liste reste affichée pendant l'actualisation, la pastille Mise à jour lance directement l'installation."
 }
