@@ -1,5 +1,5 @@
 {
-  "version": "6.31.1",
-  "fichier": "MiseAJour-Oikora-6.31.1.bat",
-  "notes": "Boost réorganisé (Mon PC, un bouton Optimiser), pages en pleine page, design soigné (icônes Windows, interrupteurs), Alice qui discute et se souvient, mode stream, musique, mode nuit, styles prêts, badges, signaler un bug."
+  "version": "6.35",
+  "fichier": "MiseAJour-Oikora-6.35.bat",
+  "notes": "Design plus clair : Alice et Thème rangés en onglets, interrupteurs clairs, pages en pleine largeur, couleurs du thème partout. Alice a 23 voix au choix sur tous les PC, répond en moins d'une seconde et a un nouveau cerveau (Ministral 3, Mistral AI)."
 }
