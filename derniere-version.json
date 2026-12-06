@@ -1,5 +1,5 @@
 {
-  "version": "6.38.1",
-  "fichier": "MiseAJour-Oikora-6.38.1.bat",
-  "notes": "Nouveau logo d'Oikora (barre de gauche, icône, Bureau, barre des tâches, installation)."
+  "version": "6.39",
+  "fichier": "MiseAJour-Oikora-6.39.bat",
+  "notes": "Plus d'applis réparé, icônes des boutons revenues, installation aux couleurs du nouveau logo, statistiques anonymes (coupables dans Réglages › Aide)."
 }
