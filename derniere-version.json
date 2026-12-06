@@ -1,5 +1,5 @@
 {
-  "version": "6.39",
-  "fichier": "MiseAJour-Oikora-6.39.bat",
-  "notes": "Plus d'applis réparé, icônes des boutons revenues, installation aux couleurs du nouveau logo, statistiques anonymes (coupables dans Réglages › Aide)."
+  "version": "6.40.6",
+  "fichier": "MiseAJour-Oikora-6.40.6.bat",
+  "notes": "L'heure et les chiffres dits correctement par Alice, de vraies blagues (dites « encore » pour la suivante), et Discord ne disparaît plus pendant une mise à jour."
 }
