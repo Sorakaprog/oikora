@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/logo.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aide — Oikora</title>
+<meta name="description" content="Les réponses aux questions fréquentes sur Oikora : installation, Alice, confidentialité, désinstallation, astuces.">
+<style>
+  :root {
+    --bg: #0c0607; --card: #170e10; --line: #2a1b1e; --text: #f3e9e6; --muted: #b09b95; --dim: #806c67;
+    --accent: #ff5a4e; --accent-2: #ff8a7a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  a { color: var(--accent-2); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.top { position: sticky; top: 0; z-index: 10; background: rgba(12, 6, 7, .85); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; color: var(--text); text-decoration: none; }
+  .brand .logo { width: 32px; height: 32px; border-radius: 8px; display: block; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 15px; }
+  nav a:hover { color: var(--text); }
+  .hero { padding: 72px 0 40px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  h1 { font-size: 46px; line-height: 1.1; margin: 0 0 18px; letter-spacing: -.5px; }
+  h1 span { color: var(--accent); }
+  .lead { color: var(--muted); font-size: 18px; margin: 0 0 28px; max-width: 520px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 12px; font-weight: 600; text-decoration: none; font-size: 16px; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); background: var(--card); }
+  .btn.ghost:hover { border-color: #4a2f33; }
+  .btn small { font-weight: 400; color: rgba(255,255,255,.8); }
+  .note { color: var(--dim); font-size: 13px; margin-top: 14px; }
+  .shot { border-radius: 14px; border: 1px solid var(--line); width: 100%; display: block; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 30px; margin: 0 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 32px; max-width: 640px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(255, 90, 78, .14); color: var(--accent); display: grid; place-items: center; margin-bottom: 14px; }
+  .vid { max-width: 340px; margin: 0 auto; background: #000; }
+  .fig { margin: 0; }
+  .fig figcaption { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  ul.checks { list-style: none; padding: 0; margin: 0; }
+  ul.checks li { padding: 8px 0 8px 30px; position: relative; color: var(--muted); }
+  ul.checks li::before { content: ""; position: absolute; left: 0; top: 13px; width: 16px; height: 16px; border-radius: 50%; background: rgba(255, 90, 78, .18); box-shadow: inset 0 0 0 4px var(--accent); }
+  ul.checks b { color: var(--text); font-weight: 600; }
+  .support { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .support .card a { font-weight: 600; word-break: break-all; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--dim); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { color: var(--muted); }
+  @media (max-width: 860px) {
+    .hero, .split { grid-template-columns: 1fr; }
+    .grid, .support { grid-template-columns: 1fr; }
+    h1 { font-size: 36px; }
+    nav a:not(:last-child) { display: none; }
+  }
+
+  .faq { max-width: 820px; margin: 0 auto; }
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin: 0 0 12px; padding: 0 20px; }
+  .faq summary { cursor: pointer; padding: 18px 0; font-weight: 600; font-size: 17px; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; float: right; color: var(--accent); font-weight: 700; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details > div { padding: 0 0 18px; color: var(--muted); }
+  .faq h2 { font-size: 22px; margin: 34px 0 14px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img class="logo" src="img/logo.png" alt="" width="32" height="32">Oikora</a>
+    <nav>
+      <a href="./#fonctions">Fonctions</a>
+      <a href="./#vie-privee">Vie privée</a>
+      <a href="./#support">Aide</a>
+      <a href="./#telecharger">Télécharger</a>
+    </nav>
+  </div>
+</header>
+<main><section><div class="wrap faq"><h1>Questions <span>fréquentes</span></h1><p class="sub">Tout ce qu’on nous demande le plus souvent sur Oikora.</p><h2>Pour bien commencer</h2><details><summary>Oikora est-elle vraiment gratuite ?</summary><div>Oui. Oikora est gratuite, sans publicité et sans compte à créer.</div></details><details><summary>Où télécharger Oikora ?</summary><div>Oikora arrive bientôt sur le Microsoft Store : la certification par Microsoft est en cours. Suivez l'avancement sur <a href="bientot.html">cette page</a>.</div></details><details><summary>Sur quels ordinateurs fonctionne-t-elle ?</summary><div>Sur les PC sous Windows 10 et Windows 11. Alice, l'assistante vocale, répond plus vite avec une carte graphique récente ; sans, elle fonctionne mais réfléchit un peu plus longtemps.</div></details><details><summary>Comment savoir s'il y a une mise à jour ?</summary><div>Oikora vous prévient toute seule : une pastille « Mise à jour » apparaît en haut des pages. Un clic dessus lance l'installation.</div></details><h2>Alice, l’assistante vocale</h2><details><summary>Alice ne m'entend pas : que faire ?</summary><div>Dans l'onglet Alice, vérifiez que l'interrupteur « M'écouter (micro) » est allumé, puis dans Alice › Réglages que le bon micro est choisi. Vérifiez aussi que Windows autorise l'accès au micro (Paramètres › Confidentialité et sécurité › Microphone).</div></details><details><summary>Est-ce qu'Alice écoute et envoie ce que je dis ?</summary><div>Non. Alice reconnaît votre voix directement sur votre PC : rien n'est enregistré ni envoyé sur Internet.</div></details><details><summary>Comment changer la voix d'Alice ?</summary><div>Dans Réglages › Alice, faites défiler les voix proposées (femmes et hommes) et cliquez sur « Écouter » pour les essayer.</div></details><h2>Vie privée</h2><details><summary>Mes données sont-elles envoyées quelque part ?</summary><div>Non : vos mails, votre voix, vos réglages et les infos de votre PC restent sur votre PC. Oikora envoie seulement un compteur anonyme (un numéro tiré au hasard et la version d'Oikora, pour savoir combien de personnes l'utilisent), et un signalement de bug uniquement si vous l'envoyez vous-même. Tout est expliqué dans la <a href="https://github.com/Sorakaprog/oikora/blob/main/CONFIDENTIALITE.md">politique de confidentialité</a>.</div></details><details><summary>Comment couper les statistiques anonymes ?</summary><div>Dans Réglages › Aide › Statistiques anonymes, éteignez l'interrupteur « Compter anonymement mon utilisation ».</div></details><h2>Boost et jeux</h2><details><summary>L'optimisation peut-elle abîmer mon PC ?</summary><div>Non. Oikora ne fait que des réglages sûrs de Windows, et chaque changement peut être annulé.</div></details><details><summary>Comment marche le Mode Jeu ?</summary><div>Il se lance tout seul dès qu'un jeu démarre : priorité au jeu, performances maximales et logiciels de fond en retrait. Tout revient comme avant à la fin de la partie.</div></details><details><summary>Des ombres noires apparaissent dans Fortnite : que faire ?</summary><div>C'est un bug d'affichage des ombres et de la lumière du jeu. Dans l'ordre : 1) mettez à jour le pilote de votre carte graphique (Oikora vous dit s'il est trop ancien dans Boost › Nettoyage et santé) ; 2) dans Fortnite, Paramètres › Graphismes › Mode de rendu : passez sur DirectX 11 ou Performance, ou baissez les Ombres et l'Illumination globale ; 3) si le souci reste, vérifiez les fichiers du jeu dans le launcher Epic Games (Fortnite › ... › Gérer › Vérifier).</div></details><h2>Un problème ?</h2><details><summary>Comment signaler un bug ?</summary><div>Cliquez sur le petit 🐞 en bas à gauche d'Oikora, décrivez le problème et envoyez : le rapport arrive directement chez l'éditeur.</div></details><details><summary>Comment désinstaller Oikora ?</summary><div>Version Microsoft Store : Paramètres Windows › Applications › Applications installées › Oikora › Désinstaller. Ancienne version téléchargée : menu Démarrer › « Désinstaller Oikora ».</div></details><details><summary>Comment vous contacter ?</summary><div>Par e-mail : <a href="mailto:oikora.support@gmail.com">oikora.support@gmail.com</a>.</div></details></div></section></main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sorakaprog — Oikora</span>
+    <span><a href="https://github.com/Sorakaprog/oikora/blob/main/CONFIDENTIALITE.md">Confidentialité</a> · <a href="./#support">Contact</a></span>
+  </div>
+</footer>
+</body>
+</html>
