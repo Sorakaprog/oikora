@@ -26,6 +26,6 @@ Pas de publicité, pas de pistage, pas de compte Oikora, aucune donnée personne
 ## Vos droits
 
 Tout s'efface en désinstallant Oikora et en supprimant le dossier `%LOCALAPPDATA%\TableauDeBord`.
-Contact : via cette page GitHub (onglet « Issues »).
+Contact : oikora.support@gmail.com. Cette politique est aussi en ligne : https://sorakaprog.github.io/oikora/confidentialite.html
 
 © 2026 Sorakaprog.
